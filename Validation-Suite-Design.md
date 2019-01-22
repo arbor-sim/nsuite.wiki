@@ -30,3 +30,19 @@ A pass/fail criterion applied to the generated summary data.
       2. Generate analysis data for model and model parameters (this can be cached).
       3. Run analysis script.
       4. Run validation test on analysis summary data.
+
+## Possible layout
+
+We could group configurations in a directory per model, with one script per model+parameter set. The script would take the name of the simulator to test as a parameter, and proceed as follows:
+1. Does the corresponding simulator model implementation exist? (Should be an appropriately named script within the same directory, by some naming convention.) If not, exit.
+2. Make an output directory for simulator and analysis results, following a naming convention that is a function of model name, model parameter set name, simulator name, and timestamp.
+3. Run simulator script with parameters, passing it a standard filename in the output directory to use for output.
+4. Run reference data generation script with model parameters [and possibly path to simulator output if required], again with a standard filename in the output directory.
+5. Run analysis script with corresponding paths.
+5. Run validation on analysis summary data to produce a pass/fail result, and a pass/fail record in the output directory.
+
+With a standardized data representation format, the validation test should be able to be performed with a generic script, taking a path to the summary data and a simple boolean pass/fail condition.
+
+Some analysis scripts may be generic (e.g. compute L∞ distance over named time series) and be held in a common script directory, while some others may be model specific.
+
+Having one script (say in bash or another scripting language) per model/parameter-set looks like it will strike a balance between flexibility in the tests and limiting per-script boilerplate code.
